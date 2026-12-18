@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc 3.11" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>evm-wallet</title>
+  <style>
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
+    html {
+      color: #1a1a1a;
+      background-color: #fdfdfd;
+    }
+    body {
+      margin: 0 auto;
+      max-width: 80%;
+      padding-left: 50px;
+      padding-right: 50px;
+      padding-top: 50px;
+      padding-bottom: 50px;
+      hyphens: auto;
+      overflow-wrap: break-word;
+      text-rendering: optimizeLegibility;
+      font-kerning: normal;
+    }
+    @media (max-width: 600px) {
+      body {
+        font-size: 0.9em;
+        padding: 12px;
+      }
+      h1 {
+        font-size: 1.8em;
+      }
+    }
+    @media print {
+      html {
+        background-color: white;
+      }
+      body {
+        background-color: transparent;
+        color: black;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }
+    p {
+      margin: 1em 0;
+    }
+    a {
+      color: #1a1a1a;
+    }
+    a:visited {
+      color: #1a1a1a;
+    }
+    img {
+      max-width: 100%;
+    }
+    svg {
+      height: auto;
+      max-width: 100%;
+    }
+    h1, h2, h3, h4, h5, h6 {
+      margin-top: 1.4em;
+    }
+    h5, h6 {
+      font-size: 1em;
+      font-style: italic;
+    }
+    h6 {
+      font-weight: normal;
+    }
+    ol, ul {
+      padding-left: 1.7em;
+      margin-top: 1em;
+    }
+    li > ol, li > ul {
+      margin-top: 0;
+    }
+    blockquote {
+      margin: 1em 0 1em 1.7em;
+      padding-left: 1em;
+      border-left: 2px solid #e6e6e6;
+      color: #606060;
+    }
+    code {
+      white-space: pre-wrap;
+      font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
+      font-size: 85%;
+      margin: 0;
+      hyphens: manual;
+    }
+    pre {
+      margin: 1em 0;
+      overflow: auto;
+    }
+    pre code {
+      padding: 0;
+      overflow: visible;
+      overflow-wrap: normal;
+    }
+    .sourceCode {
+     background-color: transparent;
+     overflow: visible;
+    }
+    hr {
+      border: none;
+      border-top: 1px solid #1a1a1a;
+      height: 1px;
+      margin: 1em 0;
+    }
+    table {
+      margin: 1em 0;
+      border-collapse: collapse;
+      width: 100%;
+      overflow-x: auto;
+      display: block;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    table caption {
+      margin-bottom: 0.75em;
+    }
+    tbody {
+      margin-top: 0.5em;
+      border-top: 1px solid #1a1a1a;
+      border-bottom: 1px solid #1a1a1a;
+    }
+    th {
+      border-top: 1px solid #1a1a1a;
+      padding: 0.25em 0.5em 0.25em 0.5em;
+    }
+    td {
+      padding: 0.125em 0.5em 0.25em 0.5em;
+    }
+    header {
+      margin-bottom: 4em;
+      text-align: center;
+    }
+    #TOC li {
+      list-style: none;
+    }
+    #TOC ul {
+      padding-left: 1.3em;
+    }
+    #TOC > ul {
+      padding-left: 0;
+    }
+    #TOC a:not(:hover) {
+      text-decoration: none;
+    }
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: 1.5em;}
+    div.column{flex: auto;}
+    @media screen {
+    div.columns{gap: min(4vw, 1.5em);}
+    div.column{overflow-x: auto;}
+    }
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+  </style>
+  <meta
+    property="og:type"
+    content="article"
+  />
+  <meta
+    name="twitter:card"
+    content="summary_large_image"
+  />
+  <meta
+     property="og:title"
+     content="ur manual"
+  />
+  <meta
+   property="og:description"
+   content="The Ur Application Store 'ur' command manual."
+  />
+  <meta
+    property="og:url"
+    content="https://evm-wallet.man.humaninstrumentalityproject.org/ur.html"
+  />
+  <meta
+    property="og:image"
+    content="https://evm-wallet.data.humaninstrumentalityproject.org/ur-overlappin.png"
+  />
+  <meta
+    property="og:image:width"
+    content="1200"
+  />
+  <meta
+    property="og:image:height"
+    content="630"
+  />
+  <meta
+    property="og:author"
+    content="Pellegrino Prevete"
+  />
+  <style>
+    :root {
+      color-scheme: light dark;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      html {
+        background-color: #121212;
+        color: #e0e0e0;
+      }
+      body {
+        background-color: #121212;
+        color: #e0e0e0;
+      }
+      a {
+        color: #8ab4f8;
+      }
+      a:visited {
+        color: #c58af9;
+      }
+      pre, code {
+        background-color: #1e1e1e;
+        color: #f8f8f2;
+      }
+      blockquote {
+        color: #a0a0a0;
+        border-left-color: #444;
+      }
+      hr {
+        border-color: #444;
+      }
+    }
+  </style>
+</head>
+<body>
+<header id="title-block-header">
+<h1 class="title">evm-wallet</h1>
+</header>
+<h1 data-align="center" id="evm-wallet">evm-wallet</h1>
+<p><a href="#Name">Name</a><br />
+<a href="#Synopsis">Synopsis</a><br />
+<a href="#Description">Description</a><br />
+<a href="#Commands">Commands</a><br />
+<a href="#Get%20and%20set%20arguments">Get and set arguments</a><br />
+<a href="#List%20arguments">List arguments</a><br />
+<a href="#Networks">Networks</a><br />
+<a href="#Options">Options</a><br />
+<a href="#List%20options">List options</a><br />
+<a href="#Network%20options">Network options</a><br />
+<a href="#Credentials%20options">Credentials options</a><br />
+<a href="#Application%20options">Application options</a><br />
+<a href="#Bugs">Bugs</a><br />
+<a href="#Copyright">Copyright</a><br />
+<a href="#See%20also">See also</a><br />
+</p>
+<hr />
+<h2 id="name">Name <span id="Name"></span></h2>
+<p>evm-wallet - Ethereum Virtual Machine (EVM) compatible networks’
+wallet</p>
+<h2 id="synopsis">Synopsis <span id="Synopsis"></span></h2>
+<p><strong>evm-wallet</strong> <em>[options] command
+[command-args]</em></p>
+<h2 id="description">Description <span id="Description"></span></h2>
+<p>Ethereum Virtual Machine (EVM) compatible networks' cryptocurrency
+wallet.</p>
+<h2 id="commands">Commands <span id="Commands"></span></h2>
+<table width="100%" data-border="0" data-rules="none" data-frame="void"
+data-cellspacing="0" data-cellpadding="0">
+<tbody>
+<tr data-valign="top" data-align="left">
+<td width="6%"></td>
+<td width="2%"><p>•</p></td>
+<td width="1%"></td>
+<td width="26%"><p><strong>get</strong> <em>wallet-name
+key</em></p></td>
+<td width="65%"></td>
+</tr>
+</tbody>
+</table>
+<p>Retrieves information about specific items of single wallets.</p>
+<table width="100%" data-border="0" data-rules="none" data-frame="void"
+data-cellspacing="0" data-cellpadding="0">
+<tbody>
+<tr data-valign="top" data-align="left">
+<td width="6%"></td>
+<td width="2%"><p>•</p></td>
+<td width="1%"></td>
+<td width="31%"><p><strong>set</strong> <em>wallet-name key
+value</em></p></td>
+<td width="60%"></td>
+</tr>
+</tbody>
+</table>
+<p>Sets information about specific items of single wallets.</p>
+<table width="100%" data-border="0" data-rules="none" data-frame="void"
+data-cellspacing="0" data-cellpadding="0">
+<tbody>
+<tr data-valign="top" data-align="left">
+<td width="6%"></td>
+<td width="2%"><p>•</p></td>
+<td width="1%"></td>
+<td width="14%"><p><strong>list</strong> <em>filter</em></p></td>
+<td width="77%"></td>
+</tr>
+</tbody>
+</table>
+<p>Display contacts information for wallest respecting the filter.</p>
+<table width="100%" data-border="0" data-rules="none" data-frame="void"
+data-cellspacing="0" data-cellpadding="0">
+<tbody>
+<tr data-valign="top" data-align="left">
+<td width="6%"></td>
+<td width="2%"><p>•</p></td>
+<td width="1%"></td>
+<td width="24%"><p><strong>send</strong> <em>address
+amount</em></p></td>
+<td width="67%"></td>
+</tr>
+</tbody>
+</table>
+<p>Sends balance to an address.</p>
+<h2 id="get-and-set-arguments">Get and set arguments <span
+id="Get and set arguments"></span></h2>
+<table width="100%" data-border="0" data-rules="none" data-frame="void"
+data-cellspacing="0" data-cellpadding="0">
+<tbody>
+<tr data-valign="top" data-align="left">
+<td width="6%"></td>
+<td width="2%"><p>•</p></td>
+<td width="1%"></td>
+<td width="9%"><p><em>address</em></p></td>
+<td width="82%"></td>
+</tr>
+</tbody>
+</table>
+<p>Returns wallet address.</p>
+<table width="100%" data-border="0" data-rules="none" data-frame="void"
+data-cellspacing="0" data-cellpadding="0">
+<tbody>
+<tr data-valign="top" data-align="left">
+<td width="6%"></td>
+<td width="2%"><p>•</p></td>
+<td width="1%"></td>
+<td width="9%"><p><em>balance</em></p></td>
+<td width="82%"></td>
+</tr>
+</tbody>
+</table>
+<p>Returns balance for the wallet.</p>
+<table width="100%" data-border="0" data-rules="none" data-frame="void"
+data-cellspacing="0" data-cellpadding="0">
+<tbody>
+<tr data-valign="top" data-align="left">
+<td width="6%"></td>
+<td width="2%"><p>•</p></td>
+<td width="1%"></td>
+<td width="5%"><p><em>seed</em></p></td>
+<td width="86%"></td>
+</tr>
+</tbody>
+</table>
+<p>Returns wallet seed phrase.</p>
+<h2 id="list-arguments">List arguments <span
+id="List arguments"></span></h2>
+<table width="100%" data-border="0" data-rules="none" data-frame="void"
+data-cellspacing="0" data-cellpadding="0">
+<tbody>
+<tr data-valign="top" data-align="left">
+<td width="6%"></td>
+<td width="2%"><p>•</p></td>
+<td width="1%"></td>
+<td width="7%"><p><em>filter</em></p></td>
+<td width="84%"></td>
+</tr>
+</tbody>
+</table>
+<p>Restrict the listing to wallets respecting the filter. It can be a
+regex.</p>
+<h2 id="networks">Networks <span id="Networks"></span></h2>
+<p>All those supported by <strong>evm-chains-info</strong> as well as
+direct RPC addresses.</p>
+<h2 id="options">Options <span id="Options"></span></h2>
+<p><strong>-u </strong><em>measure-unit</em>, <strong>--measure-unit </strong><em>measure-unit</em></p>
+<p>Measure unit for the transaction value. It can be <em>ether</em> or
+<em>wei</em>.</p>
+<p><strong>-l </strong><em>balance-lifespan</em>, <strong>--balance-lifespan </strong><em>seconds</em></p>
+<p>Maximum threshold in seconds from now after which to consider balance
+to be outdated.</p>
+<p><strong>-a</strong>, <strong>--all-networks</strong></p>
+<p>Operation valid for all available networks.</p>
+<p><strong>-P </strong><em>tasks-parallel</em>, <strong>--tasks-parallel </strong><em>integer</em></p>
+<p>Tasks to perform in parallel.</p>
+<h2 id="list-options">List options <span id="List options"></span></h2>
+<p><strong>-o </strong><em>output-type</em>, <strong>--output-type </strong><em>output-type</em></p>
+<p>Output type for the list option. It can be <em>name</em>,
+<em>address</em>, <em>fingerprint</em>.</p>
+<h2 id="network-options">Network options <span
+id="Network options"></span></h2>
+<p><strong>-n </strong><em>network</em>, <strong>--network </strong><em>network</em></p>
+<p>EVM network name. Accepted values are all those supported by
+<strong>evm-chains-info</strong> and RPC addresses.</p>
+<p><strong>-S </strong><em>rpc-selection</em>, <strong>--rpc-selection </strong><em>rpc-selection</em></p>
+<p>RPC selection method.</p>
+<p><strong>-E </strong><em>explorer-selection</em>, <strong>--explorer-selection </strong><em>criterion</em></p>
+<p>Network explorer selection method. See
+<strong>evm-chains-info</strong> manual page for details.</p>
+<p><strong>-r </strong><em>retries-max</em>, <strong>--retries-max </strong><em>retries-max</em></p>
+<p>Maximum number of retries before failing.</p>
+<h2 id="credentials-options">Credentials options <span
+id="Credentials options"></span></h2>
+<p><strong>-w </strong><em>wallet-path</em>, <strong>--wallet-path </strong><em>wallet-path</em></p>
+<p>Wallet path.</p>
+<p><strong>-p </strong><em>wallet-password</em>, <strong>--wallet-password </strong><em>wallet-password</em></p>
+<p>Wallet password.</p>
+<p><strong>-s </strong><em>wallet-seed</em>, <strong>--wallet-seed </strong><em>wallet-seed</em></p>
+<p>Wallet seed path.</p>
+<p><strong>-k </strong><em>api-key</em>, <strong>--api-key </strong><em>api-key</em></p>
+<p>Etherscan-like service key.</p>
+<p><strong>-Q </strong><em>&lt;y/n&gt;</em>, <strong>--qr-support </strong><em>&lt;y/n&gt;</em></p>
+<p>Quantum-resistant ciphers support.</p>
+<h2 id="application-options">Application options <span
+id="Application options"></span></h2>
+<p><strong>-h</strong>, <strong>--help</strong></p>
+<p>Displays help.</p>
+<p><strong>-c</strong>, <strong>--color</strong></p>
+<p>Enable color output. Only in the Bash implementation.</p>
+<p><strong>-v</strong>, <strong>--verbose</strong></p>
+<p>Enable verbose output.</p>
+<h2 id="bugs">Bugs <span id="Bugs"></span></h2>
+<p>&lt;https://github.com/themartiancompany/evm-wallet/-/issues&gt;</p>
+<h2 id="copyright">Copyright <span id="Copyright"></span></h2>
+<p>Copyright Pellegrino Prevete. AGPL-3.0.</p>
+<h2 id="see-also">See also <span id="See also"></span></h2>
+<p><strong>block</strong></p>
+<p>Displays current block for an input blockchain network.</p>
+<p><strong>block-number</strong></p>
+<p>Returns current block number for a blockchain network.</p>
+<p><strong>erc20-token-send</strong></p>
+<p>Sends an amount of *RC-20 token to an address on an Ethereum Virtual
+Machine network.</p>
+<p><strong>ether2wei</strong></p>
+<p>Converts a given input ether amount to wei.</p>
+<p><strong>gas-balance</strong></p>
+<p>Returns gas balance for an Ethereum External Owner Account (EOA).</p>
+<p><strong>gas-transfer</strong></p>
+<p>Transfer gas from an address to another.</p>
+<p><strong>mkseed</strong></p>
+<p>Generates a twelve words BIP-39 seed phrase using Ethers.</p>
+<p><strong>evm-contract-call</strong></p>
+<p>Runs smart contract functions as if they were normal programs.</p>
+<p><strong>evm-chains-info</strong></p>
+<p>Program used by EVM Wallet to retrieve information about blockchain
+networks.</p>
+<p><strong>key-gen</strong></p>
+<p>Generates a random binary key, an human readable password or seed
+phrase.</p>
+<hr />
+</body>
+</html>
